@@ -1809,7 +1809,7 @@ function App() {
         className={`group relative transition-all duration-200 cursor-grab active:cursor-grabbing min-w-0 max-w-full overflow-hidden hover:shadow-lg hover:shadow-green-100/50 dark:hover:shadow-green-900/20 ${
           isSortingMode || isSortingPinned
             ? 'bg-green-20 dark:bg-green-900/30 border-green-200 dark:border-green-800' 
-            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700'
+            : 'bg-white/55 dark:bg-[#1e1e1e]/55 backdrop-blur-md [backdrop-filter:saturate(150%)] border border-black/5 dark:border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)]'
         } ${isDragging ? 'shadow-2xl scale-105' : ''} ${
           isDetailedView 
             ? 'flex flex-col rounded-2xl border shadow-sm p-4 min-h-[100px] hover:border-green-400 dark:hover:border-green-500' 
@@ -1964,7 +1964,7 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden text-slate-900 dark:text-slate-50">
+    <div className="macos-shell flex h-screen overflow-hidden text-slate-900 dark:text-slate-50">
       {/* 认证遮罩层 - 当需要认证时显示 */}
       {requiresAuth && !authToken && (
         <div className="fixed inset-0 z-50 bg-white dark:bg-slate-900 flex items-center justify-center">
@@ -2061,7 +2061,7 @@ function App() {
       <aside 
         className={`
           fixed lg:static inset-y-0 left-0 z-30 w-64 transform transition-transform duration-300 ease-in-out
-          bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 flex flex-col
+          bg-gray-100/60 dark:bg-[#1e1e1e]/60 backdrop-blur-2xl [backdrop-filter:saturate(150%)] border-r border-black/5 dark:border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)] flex flex-col
           ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
         `}
       >
@@ -2174,10 +2174,10 @@ function App() {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 flex flex-col h-full bg-slate-50 dark:bg-slate-900 overflow-hidden relative">
+      <main className="flex-1 flex flex-col h-full bg-white/80 dark:bg-[#282828]/70 backdrop-blur-3xl overflow-hidden relative">
         
         {/* Header */}
-        <header className="h-16 px-4 lg:px-8 flex items-center justify-between bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 sticky top-0 z-10 shrink-0">
+        <header className="h-16 px-4 lg:px-8 flex items-center justify-between bg-white/70 dark:bg-[#2c2c2c]/70 backdrop-blur-xl [backdrop-filter:saturate(160%)] border-b border-black/5 dark:border-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4)] sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-4 flex-1">
             <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 text-slate-600 dark:text-slate-300">
               <Menu size={24} />
@@ -2202,7 +2202,7 @@ function App() {
 
               {/* 搜索模式切换 - 平板端和桌面端显示，手机端隐藏 */}
               <div className="hidden sm:hidden md:flex lg:flex items-center gap-2 flex-shrink-0">
-                <div className="flex items-center bg-slate-100 dark:bg-slate-700 rounded-full p-1">
+                <div className="flex items-center bg-gray-200/60 dark:bg-white/10 backdrop-blur-md rounded-lg p-[2px] border border-black/5 dark:border-white/10">
                   <button
                     onClick={() => handleSearchModeChange('internal')}
                     className={`px-3 py-1 text-xs font-medium rounded-full transition-all flex items-center justify-center min-h-[24px] min-w-[40px] ${
@@ -2323,7 +2323,7 @@ function App() {
                       handleExternalSearch();
                     }
                   }}
-                  className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-100 dark:bg-slate-700/50 border-none text-sm focus:ring-2 focus:ring-blue-500 dark:text-white placeholder-slate-400 outline-none transition-all"
+                  className="w-full pl-9 pr-4 py-2 rounded-lg bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] text-sm focus:ring-4 focus:ring-blue-500/20 focus:border-blue-400/30 dark:text-white placeholder-slate-400 outline-none transition-all"
                   // 移动端优化：防止页面缩放
                   style={{ fontSize: '16px' }}
                   inputMode="search"
@@ -2355,7 +2355,7 @@ function App() {
 
           <div className="flex items-center gap-2">
             {/* 视图切换控制器 - 移动端：搜索框展开时隐藏，桌面端始终显示 */}
-            <div className={`${isMobileSearchOpen ? 'hidden' : 'flex'} lg:flex items-center bg-slate-100 dark:bg-slate-700 rounded-full p-1`}>
+            <div className={`${isMobileSearchOpen ? 'hidden' : 'flex'} lg:flex items-center bg-gray-200/60 dark:bg-white/10 backdrop-blur-md rounded-lg p-[2px] border border-black/5 dark:border-white/10`}>
               <button
                 onClick={() => handleViewModeChange('simple')}
                 className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
@@ -2402,7 +2402,7 @@ function App() {
             <div className={`${isMobileSearchOpen ? 'hidden' : 'flex'}`}>
               <button
                 onClick={() => { if(!authToken) setIsAuthOpen(true); else { setEditingLink(undefined); setIsModalOpen(true); }}}
-                className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-full text-sm font-medium shadow-lg shadow-blue-500/30"
+                className="flex items-center gap-2 bg-gradient-to-b from-[#0a84ff] to-[#0064d6] text-white px-3 py-2 rounded-full text-sm font-medium shadow-sm shadow-blue-500/30 border border-white/20 active:scale-95 transition-all"
               >
                 <Plus size={16} /> <span className="hidden sm:inline">添加</span>
               </button>
@@ -2447,7 +2447,7 @@ function App() {
                         ) : (
                             <button 
                                 onClick={() => setIsSortingPinned(true)}
-                                className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-full transition-colors"
+                                className="flex items-center gap-1 px-3 py-1.5 bg-gradient-to-b from-[#0a84ff] to-[#0064d6] text-white text-xs font-medium rounded-full border border-white/20 shadow-sm active:scale-95 transition-all"
                                 title="排序"
                             >
                                 <GripVertical size={14} />
@@ -2467,8 +2467,8 @@ function App() {
                             >
                                 <div className={`grid gap-3 ${
                                   siteSettings.cardStyle === 'detailed' 
-                                    ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6' 
-                                    : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8'
+                                    ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7' 
+                                    : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                                 }`}>
                                     {pinnedLinks.map(link => (
                                         <SortableLinkCard key={link.id} link={link} />
@@ -2479,8 +2479,8 @@ function App() {
                     ) : (
                         <div className={`grid gap-3 ${
                           siteSettings.cardStyle === 'detailed' 
-                            ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6' 
-                            : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8'
+                            ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7' 
+                            : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                         }`}>
                             {pinnedLinks.map(link => renderLinkCard(link))}
                         </div>
@@ -2570,7 +2570,7 @@ function App() {
                                          </button>
                                          <div className="relative group">
                                               <button 
-                                                  className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-full transition-colors"
+                                                  className="flex items-center gap-1 px-3 py-1.5 bg-gradient-to-b from-[#0a84ff] to-[#0064d6] text-white text-xs font-medium rounded-full border border-white/20 shadow-sm active:scale-95 transition-all"
                                                   title="批量移动"
                                               >
                                                   <Upload size={14} />
@@ -2592,7 +2592,7 @@ function App() {
                                  ) : (
                                      <button 
                                          onClick={() => startSorting(selectedCategory)}
-                                         className="flex items-center gap-1 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-full transition-colors"
+                                         className="flex items-center gap-1 px-3 py-1.5 bg-gradient-to-b from-[#0a84ff] to-[#0064d6] text-white text-xs font-medium rounded-full border border-white/20 shadow-sm active:scale-95 transition-all"
                                          title="排序"
                                      >
                                          <GripVertical size={14} />
@@ -2635,8 +2635,8 @@ function App() {
                             >
                                 <div className={`grid gap-3 ${
                                   siteSettings.cardStyle === 'detailed' 
-                                    ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6' 
-                                    : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8'
+                                    ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7' 
+                                    : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                                 }`}>
                                     {displayedLinks.map(link => (
                                         <SortableLinkCard key={link.id} link={link} />
@@ -2647,8 +2647,8 @@ function App() {
                     ) : (
                         <div className={`grid gap-3 ${
                           siteSettings.cardStyle === 'detailed' 
-                            ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6' 
-                            : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8'
+                            ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7' 
+                            : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                         }`}>
                             {displayedLinks.map(link => renderLinkCard(link))}
                         </div>
@@ -2690,8 +2690,8 @@ function App() {
 
                         <div className={`grid gap-3 ${
                           siteSettings.cardStyle === 'detailed' 
-                            ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6' 
-                            : 'grid-cols-2 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8'
+                            ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-7' 
+                            : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8'
                         }`}>
                           {links.map(link => renderLinkCard(link))}
                         </div>
